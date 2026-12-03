@@ -470,3 +470,44 @@ textarea:focus {
   .key-cap { min-width: 24px; height: 30px; font-size: 0.68rem; }
   .key-cap.space-key { min-width: 120px; }
 }
+
+.site-footer {
+  margin-top: 32px;
+  padding: 18px 24px;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.footer-inner {
+  max-width: 920px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.footer-brand {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-brand strong {
+  color: var(--accent);
+  font-size: 0.95rem;
+}
+
+.footer-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer-sep {
+  color: var(--border);
+}

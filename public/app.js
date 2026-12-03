@@ -448,3 +448,8 @@ searchForm?.addEventListener("submit", (e) => {
 ensureYouTubeApiLoaded();
 loadCueLine(0, false);
 startCaptionGateLoop();
+
+const footerYear = $("footer-year");
+if (footerYear) {
+  footerYear.textContent = String(new Date().getFullYear());
+}
