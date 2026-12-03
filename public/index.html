@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KeyTube</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>KeyTube</h1>
+  </header>
+
+  <main class="container">
+    <section id="section-trainer" class="view-section">
+      <div class="panel">
+        <form id="search-form" class="search-row">
+          <input id="search-input" type="text" placeholder="Paste a YouTube video link..." required />
+          <button type="submit" class="primary-btn">Search / Load</button>
+        </form>
+        <p id="status-note" class="status-note"></p>
+      </div>
+
+      <div class="player-card">
+        <div class="player-vault">
+          <div id="yt-player"></div>
+        </div>
+      </div>
+
+      <div class="stage-card">
+        <div class="stage-header">
+          <div class="hud-inline">
+            <span>WPM <strong id="hud-wpm">0</strong></span>
+            <span>ACC <strong id="hud-acc">100%</strong></span>
+            <span>LINE <strong id="hud-line">1 / 1</strong></span>
+            <span id="hud-pace" class="pace-behind">PAUSED — TYPE TO PLAY</span>
+          </div>
+          <button id="restart-btn" class="secondary-btn" type="button">Restart</button>
+        </div>
+
+        <div id="passage-box" class="passage-box" tabindex="0"></div>
+        <div id="next-preview" class="next-preview"></div>
+      </div>
+
+      
+    </section>
+  </main>
+
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script src="app.js"></script>
+</body>
+</html>
