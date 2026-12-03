@@ -70,9 +70,13 @@ function buildCues(segments, maxChars = 72) {
   return cues;
 }
 
+function isEnglishLang(lang) {
+  return !lang || String(lang).trim().toLowerCase().startsWith("en");
+}
+
 async function fetchFromSupadata(videoId) {
   const youtubeUrl = `https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}`;
-  const endpoint = `https://api.supadata.ai/v1/transcript?url=${encodeURIComponent(youtubeUrl)}&text=false&mode=native`;
+  const endpoint = `https://api.supadata.ai/v1/transcript?url=${encodeURIComponent(youtubeUrl)}&lang=en&text=false&mode=native`;
 
   const res = await fetch(endpoint, {
     headers: { "x-api-key": SUPADATA_API_KEY },
@@ -84,6 +88,10 @@ async function fetchFromSupadata(videoId) {
     throw new Error(data.message || data.error || `Supadata HTTP ${res.status}`);
   }
 
+  if (data.lang && !isEnglishLang(data.lang)) {
+    throw new Error(`No English captions available (received "${data.lang}")`);
+  }
+
   const list = Array.isArray(data.content)
     ? data.content
     : Array.isArray(data.transcript)
@@ -91,7 +99,7 @@ async function fetchFromSupadata(videoId) {
       : [];
 
   if (list.length === 0) {
-    throw new Error("Supadata returned no caption segments for this video");
+    throw new Error("Supadata returned no English caption segments for this video");
   }
 
   const segments = list.map((item) => ({
@@ -107,7 +115,7 @@ async function fetchFromSupadata(videoId) {
 }
 
 async function fetchFromTranscriptApi(videoId) {
-  const endpoint = `https://transcriptapi.com/api/v2/youtube/transcript?video_url=${encodeURIComponent(videoId)}&format=json`;
+  const endpoint = `https://transcriptapi.com/api/v2/youtube/transcript?video_url=${encodeURIComponent(videoId)}&lang=en&format=json`;
 
   const res = await fetch(endpoint, {
     headers: { Authorization: `Bearer ${TRANSCRIPT_API_KEY}` },
@@ -119,8 +127,12 @@ async function fetchFromTranscriptApi(videoId) {
     throw new Error(data.detail || data.error || `TranscriptAPI HTTP ${res.status}`);
   }
 
+  if (data.lang && !isEnglishLang(data.lang)) {
+    throw new Error(`No English captions available (received "${data.lang}")`);
+  }
+
   if (!Array.isArray(data.transcript) || data.transcript.length === 0) {
-    throw new Error("TranscriptAPI returned no caption segments for this video");
+    throw new Error("TranscriptAPI returned no English caption segments for this video");
   }
 
   const segments = data.transcript.map((item) => ({
@@ -154,14 +166,14 @@ app.get("/api/transcript", async (req, res) => {
       : await fetchFromTranscriptApi(videoId);
 
     if (!cues.length) {
-      return res.status(404).json({ error: "No caption lines found for this video" });
+      return res.status(404).json({ error: "No English caption lines found for this video" });
     }
 
     cueCache.set(videoId, cues);
     return res.json({ videoId, cues });
   } catch (err) {
     console.error(`[transcript error for ${videoId}]:`, err.message);
-    return res.status(404).json({ error: err.message || "Captions unavailable" });
+    return res.status(404).json({ error: err.message || "English captions unavailable" });
   }
 });
 
